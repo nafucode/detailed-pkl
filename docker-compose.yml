@@ -1,0 +1,11 @@
+services:
+  packing-list-pdf:
+    build: .
+    image: packing-list-pdf:latest
+    container_name: packing-list-pdf
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    # No mounted volumes: uploaded files are always transient by design.

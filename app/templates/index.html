@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Packing List PDF Tool</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="brand">
+        <div class="brand__logo">PL</div>
+        <div>
+          <h1>Packing List PDF Tool</h1>
+          <p>Turn elevator packing-list Excel files into clean, print-ready PDFs.</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <section class="card">
+      <h2>1. Upload workbook</h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept=".xlsx" hidden />
+        <div class="dropzone__prompt">
+          <strong>Click to select</strong> or drag &amp; drop an <code>.xlsx</code> file here
+          <span class="dropzone__meta">Maximum 20 MB · Only .xlsx workbooks</span>
+        </div>
+        <div class="dropzone__file" id="filePreview" hidden>
+          <div class="file-meta">
+            <div class="file-meta__name" id="fileName"></div>
+            <div class="file-meta__size" id="fileSize"></div>
+          </div>
+          <div class="file-meta__status" id="fileStatus">Ready</div>
+          <button type="button" id="fileClear" class="link-button">Remove</button>
+        </div>
+      </div>
+      <p id="uploadError" class="error" hidden></p>
+    </section>
+
+    <section class="card" id="sheetsCard" hidden>
+      <h2>2. Choose worksheet</h2>
+      <p class="muted">Multiple worksheets look like a packing list. Pick the one to use.</p>
+      <label>Sheet:
+        <select id="sheetSelect"></select>
+      </label>
+      <button type="button" id="reparseBtn" class="secondary-button">Re-parse</button>
+    </section>
+
+    <section class="card" id="previewCard" hidden>
+      <h2>2. Data preview</h2>
+      <div class="preview-grid">
+        <div><span>Contract No.</span><strong id="pvContract"></strong></div>
+        <div><span>Project No.</span><strong id="pvProject"></strong></div>
+        <div><span>Manufacturing No.</span><strong id="pvManuf"></strong></div>
+        <div><span>Elevator Model</span><strong id="pvModel"></strong></div>
+        <div><span>Packages</span><strong id="pvPackages"></strong></div>
+        <div><span>Total items</span><strong id="pvItems"></strong></div>
+        <div><span>Detected sheet</span><strong id="pvSheet"></strong></div>
+      </div>
+      <h3>Package summary</h3>
+      <div class="table-wrap">
+        <table class="preview-table">
+          <thead>
+            <tr>
+              <th>Package No.</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Item Count</th>
+            </tr>
+          </thead>
+          <tbody id="packageTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card" id="optionsCard" hidden>
+      <h2>3. PDF settings</h2>
+      <div class="form-grid">
+        <label>
+          Document title
+          <input type="text" id="docTitle" value="PACKING LIST" maxlength="60" />
+        </label>
+        <label>
+          Contract label
+          <input type="text" id="contractLabel" value="Customer Contract Number" maxlength="60" />
+        </label>
+        <label>
+          Customer contract number (optional override)
+          <input type="text" id="contractNoOverride" placeholder="Leave empty to use the value from Excel" maxlength="120" />
+        </label>
+        <label>
+          Company name (optional)
+          <input type="text" id="companyName" maxlength="120" />
+        </label>
+        <label>
+          Primary color
+          <input type="color" id="primaryColor" value="#1F4E78" />
+        </label>
+        <label>
+          Logo (optional)
+          <input type="file" id="logoInput" accept="image/*" />
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="includeCover" checked />
+          Generate cover / summary page
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="includeFooter" checked />
+          Show contract &amp; manufacturing number footer
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="showPageNumbers" checked />
+          Show page numbers
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="includeSignature" />
+          Include signature line (Prepared / Checked / Approved / Date)
+        </label>
+        <label class="checkbox">
+          <input type="checkbox" id="includeRemarks" />
+          Include Remarks block on every package
+        </label>
+      </div>
+    </section>
+
+    <section class="card" id="actionsCard" hidden>
+      <h2>4. Generate</h2>
+      <div class="actions">
+        <button type="button" id="generateBtn" class="primary-button">Generate PDF</button>
+        <button type="button" id="downloadBtn" class="secondary-button" disabled>Download PDF</button>
+        <button type="button" id="resetBtn" class="link-button">Upload another file</button>
+      </div>
+      <p id="genStatus" class="muted" hidden></p>
+    </section>
+
+    <section class="card" id="previewPdfCard" hidden>
+      <h2>Preview</h2>
+      <iframe id="pdfPreview" class="pdf-preview" title="Generated PDF"></iframe>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
